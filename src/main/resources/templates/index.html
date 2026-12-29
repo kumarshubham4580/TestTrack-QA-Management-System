@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TestTrack | QA Management</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div><span class="brand">TestTrack</span><span class="tag">QA MANAGEMENT</span></div><span class="sub">Test cases · Defects · Quality</span></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">SOFTWARE QUALITY WORKSPACE</p><h1>Test smarter.<br><em>Ship with confidence.</em></h1><p class="muted">Create test cases, execute them and track defects from one place.</p></div>
+  <div class="stats"><div><b id="testCount">0</b><span>Test cases</span></div><div><b id="bugCount">0</b><span>Reported bugs</span></div><div><b id="passCount">0</b><span>Passed tests</span></div></div></section>
+  <nav><button class="tab active" data-tab="tests">Test Cases</button><button class="tab" data-tab="bugs">Bug Tracker</button></nav>
+  <section id="tests" class="panel">
+    <div class="panel-head"><div><h2>Test cases</h2><p class="muted">Document expected behaviour and record execution results.</p></div></div>
+    <form id="testForm" class="form-grid">
+      <input name="title" placeholder="Test case title *" required>
+      <input name="moduleName" placeholder="Module (e.g. Login)">
+      <select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+      <select name="status"><option>Not Run</option><option>Pass</option><option>Fail</option><option>Blocked</option></select>
+      <textarea name="steps" placeholder="Test steps"></textarea><textarea name="expectedResult" placeholder="Expected result"></textarea>
+      <button class="primary" type="submit">+ Add test case</button>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Test case</th><th>Module</th><th>Priority</th><th>Result</th><th>Update</th></tr></thead><tbody id="testRows"></tbody></table></div>
+  </section>
+  <section id="bugs" class="panel hidden">
+    <div class="panel-head"><div><h2>Bug tracker</h2><p class="muted">Record reproducible defects and follow them to closure.</p></div></div>
+    <form id="bugForm" class="form-grid">
+      <input name="title" placeholder="Bug title *" required>
+      <input name="environment" placeholder="Environment (e.g. Chrome / Android)">
+      <select name="severity"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+      <select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+      <input name="assignedTo" placeholder="Assigned to">
+      <select name="status"><option>Open</option><option>In Progress</option><option>Fixed</option><option>Retest</option><option>Closed</option><option>Reopened</option></select>
+      <textarea name="description" placeholder="Steps to reproduce, actual result and expected result"></textarea>
+      <button class="primary" type="submit">+ Report bug</button>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Bug</th><th>Severity</th><th>Priority</th><th>Status</th><th>Update</th></tr></thead><tbody id="bugRows"></tbody></table></div>
+  </section>
+  <footer>TestTrack · Built with Java, Spring Boot, REST API and SQL</footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
